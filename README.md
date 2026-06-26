@@ -299,5 +299,4 @@ npm run dev
 *   **Curl**:
     ```bash
     curl -X GET http://localhost:8081/api/leaves
-    ```
-# Employee-Leave-Management-System
+
