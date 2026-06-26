@@ -27,27 +27,27 @@ A modern, high-performance distributed microservices application for managing em
 The application is split into a **React Frontend** and a **Java Spring Boot Backend** that consists of two microservices and a shared Protocol Buffers module.
 
 ```mermaid
-graph TD
-    subgraph Frontend [Vite + React Client]
+flowchart TD
+    subgraph Frontend ["Frontend (Vite + React Client)"]
         UI[Glassmorphic UI]
     end
 
-    subgraph Gateway [Vite Dev Proxy]
+    subgraph Gateway ["Vite Dev Proxy"]
         Proxy[Vite Proxy - port 5173]
     end
 
-    subgraph Microservices [Spring Boot Backend]
+    subgraph Microservices ["Spring Boot Backend"]
         LS[Leave Service - port 8081]
         ES[Employee Service - port 8080]
         GS[gRPC Server - port 9090]
     end
 
-    UI -->|/api/leaves| Proxy
-    UI -->|/api/employees| Proxy
+    UI -->|"/api/leaves"| Proxy
+    UI -->|"/api/employees"| Proxy
     Proxy -->|REST| LS
     Proxy -->|REST| ES
-    LS -->|gRPC: Check & Deduct Balance| GS
-    GS -.->|Internal Service Call| ES
+    LS -->|"gRPC: Check & Deduct Balance"| GS
+    GS -->|"Internal Service Call"| ES
 ```
 
 ### Communication Flow:
