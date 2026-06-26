@@ -1,0 +1,5 @@
+rootProject.name = 'employee_leave_management_system'
+
+include 'proto'
+include 'employee-service'
+include 'leave-service'

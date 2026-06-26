@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.example.employee_leave_management_system.proto";
+option java_outer_classname = "EmployeeProto";
+
+package employee;
+
+// Request to check the leave balance
+message LeaveBalanceRequest {
+  int64 employeeId = 1;
+  int32 leaveDays = 2;
+}
+
+// Response after checking the leave balance
+message LeaveBalanceResponse {
+  bool approved = 1;
+  int32 availableBalance = 2;
+  string message = 3;
+}
+
+message UpdateLeaveRequest {
+  int64 employeeId = 1;
+  int32 leaveDays = 2;
+}
+
+message UpdateLeaveResponse {
+  bool success = 1;
+  int32 remainingBalance = 2;
+  string message = 3;
+}
+
+service EmployeeService {
+
+}
